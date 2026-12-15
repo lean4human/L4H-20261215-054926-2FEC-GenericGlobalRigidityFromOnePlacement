@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest vertex count in the rank convention is d plus one, where a simplex realizes both conditions.",
+      "clause": "globaltransfer",
+      "conclusion": "The graph becomes generically globally rigid in that ambient dimension.",
+      "definitions": "At the premise global rigidity means pair distances in the same dimension are determined by the edge lengths.",
+      "dependencies": "The quoted result transfers the existence of one doubly rigid placement to generic global rigidity.",
+      "hypotheses": "Infinitesimal and global rigidity must hold at the same realization, with the article's standing order for its rank criterion.",
+      "nonvacuity": "The complete simplex has a real nondegenerate placement and all of its pair distances appear as edge lengths.",
+      "quantifiers": "The premise has one placement and the conclusion applies to all placements with algebraically independent real coordinates.",
+      "scope_and_credit": "Theorem 2.3 cites Connelly and Whiteley for the global transfer restricted to the paper's full-rank domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8ae3d4090d1a285558478a5ac206462aaf15916996493878d540a89c8aca4a1",
+  "repository": "lean4human/L4H-20261215-054926-2FEC-GenericGlobalRigidityFromOnePlacement",
+  "reviewer_operation": "site-review-8oM4XD6l9JM_wXkeDymGVQ1XrcwHJ6PkTVroAdM7amI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The premise has one placement and the conclusion applies to all placements with algebraically independent real coordinates. The graph becomes generically globally rigid in that ambient dimension. The quoted result transfers the existence of one doubly rigid placement to generic global rigidity. Theorem 2.3 cites Connelly and Whiteley for the global transfer restricted to the paper's full-rank domain.",
+  "source_digest": "44327fbf4eecd04029a6eacabf1de554b226c5f98eb998a5f2566b141a7ae54a",
+  "target_id": "proposition"
+}
