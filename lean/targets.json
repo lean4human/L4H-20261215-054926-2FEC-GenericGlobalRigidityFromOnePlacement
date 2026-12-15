@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FEC-GenericGlobalRigidityFromOnePlacement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "defb238a47122782b6cf23f23d162ede1a7175677e11ee3b8db20a3636f1f218",
+      "source": {
+        "revision": "2a9121e94e712dcf619acb2725e9ad23e2193c20",
+        "path": "README.md",
+        "sha256": "44327fbf4eecd04029a6eacabf1de554b226c5f98eb998a5f2566b141a7ae54a",
+        "authors": [
+          "Robert Connelly",
+          "Walter J. Whiteley"
+        ],
+        "locator": "p. 5, Theorem 2.3",
+        "prior_credit": "Credited to Robert Connelly and Walter J. Whiteley in Section 2 of Dubin and Peled."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every placement in $\\mathbb R^d$ whose coordinates are algebraically independent over $\\mathbb Q$, its edge lengths determine all pairwise distances among placements in $\\mathbb R^d$.",
+          "title": "Global rigidity from a single infinitesimally rigid placement",
+          "value": "A single suitable placement implies generic global rigidity."
+        },
+        "zh": {
+          "statement": "对每个坐标在 $\\mathbb Q$ 上代数无关的 $\\mathbb R^d$ 实现，其边长在同维空间中均确定所有顶点对的距离。",
+          "title": "由单个无穷小刚性实现推出泛型全局刚性",
+          "value": "一个满足条件的实现足以推出泛型全局刚性。"
+        }
+      }
+    }
+  }
 }
