@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "defb238a47122782b6cf23f23d162ede1a7175677e11ee3b8db20a3636f1f218",
-      "source": {
-        "revision": "2a9121e94e712dcf619acb2725e9ad23e2193c20",
-        "path": "README.md",
-        "sha256": "44327fbf4eecd04029a6eacabf1de554b226c5f98eb998a5f2566b141a7ae54a",
-        "authors": [
-          "Robert Connelly",
-          "Walter J. Whiteley"
-        ],
-        "locator": "p. 5, Theorem 2.3",
-        "prior_credit": "Credited to Robert Connelly and Walter J. Whiteley in Section 2 of Dubin and Peled."
-      },
       "reading": {
         "en": {
           "statement": "For every placement in $\\mathbb R^d$ whose coordinates are algebraically independent over $\\mathbb Q$, its edge lengths determine all pairwise distances among placements in $\\mathbb R^d$.",
@@ -36,7 +23,44 @@
           "title": "由单个无穷小刚性实现推出泛型全局刚性",
           "value": "一个满足条件的实现足以推出泛型全局刚性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The rank convention starts at the simplex order.",
+        "correspondence": {
+          "conclusion": "For every placement in $\\mathbb R^d$ whose coordinates are algebraically independent over $\\mathbb Q$, its edge lengths determine all pairwise distances among placements in $\\mathbb R^d$.",
+          "correspondence": "Both properties must hold at the same placement. No general position is required of that witness.",
+          "definitions": "Fix $d\\ge1$ and a simple graph on $n\\ge d+1$ vertices. At some placement in $\\mathbb R^d$ the rigidity matrix has rank $dn-\\binom{d+1}2$ and the edge lengths determine all pairwise distances among placements in $\\mathbb R^d$.",
+          "hypotheses": "Fix $d\\ge1$ and a simple graph on $n\\ge d+1$ vertices. At some placement in $\\mathbb R^d$ the rigidity matrix has rank $dn-\\binom{d+1}2$ and the edge lengths determine all pairwise distances among placements in $\\mathbb R^d$.",
+          "reviewer": "site-review-8oM4XD6l9JM_wXkeDymGVQ1XrcwHJ6PkTVroAdM7amI",
+          "scope": "p. 5, Theorem 2.3",
+          "source_statement": "Theorem 2.3 (Connelly and Whiteley [13]). If G has a realization in Rd that is both\ninfinitesimally rigid and globally rigid, then G is generically globally rigid in Rd."
+        },
+        "dependencies": "Finite cuts, affine independence, squared distances and the rigidity matrix.",
+        "domains": "Finite simple graphs and positive dimensional real coordinate spaces.",
+        "evidence": {
+          "audit_sha256": "01f0ec213a10ff8e5d07ef992c34efc6d62e766da987213cae55b68a4d64dc35",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b8ae3d4090d1a285558478a5ac206462aaf15916996493878d540a89c8aca4a1"
+        },
+        "nonvacuity": "Complete graphs on sufficiently many vertices satisfy the graph assumptions.",
+        "preparer": "site-publication-2a9121e94e712dcf619acb2725e9ad23e2193c20",
+        "reviewer": "site-review-8oM4XD6l9JM_wXkeDymGVQ1XrcwHJ6PkTVroAdM7amI",
+        "source_sha256": "44327fbf4eecd04029a6eacabf1de554b226c5f98eb998a5f2566b141a7ae54a",
+        "target_digest": "defb238a47122782b6cf23f23d162ede1a7175677e11ee3b8db20a3636f1f218"
+      },
+      "source": {
+        "authors": [
+          "Robert Connelly",
+          "Walter J. Whiteley"
+        ],
+        "locator": "p. 5, Theorem 2.3",
+        "path": "README.md",
+        "prior_credit": "Credited to Robert Connelly and Walter J. Whiteley in Section 2 of Dubin and Peled.",
+        "revision": "2a9121e94e712dcf619acb2725e9ad23e2193c20",
+        "sha256": "44327fbf4eecd04029a6eacabf1de554b226c5f98eb998a5f2566b141a7ae54a"
+      },
+      "state": "ready",
+      "target_digest": "defb238a47122782b6cf23f23d162ede1a7175677e11ee3b8db20a3636f1f218"
     }
   }
 }

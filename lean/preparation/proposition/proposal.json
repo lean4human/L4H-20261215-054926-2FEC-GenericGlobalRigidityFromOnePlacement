@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 2.3 (Connelly and Whiteley [13]). If G has a realization in Rd that is both\ninfinitesimally rigid and globally rigid, then G is generically globally rigid in Rd.",
+      "id": "globaltransfer",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+1 ≤ n → ∀ G : SimpleGraph (Fin n),\n    (∃ p : Fin n → Fin d → ℝ, rankRigid G p ∧ determinedIn G p d) →\n    genericallyGlobal G d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2a9121e94e712dcf619acb2725e9ad23e2193c20",
+  "reading": {
+    "en": {
+      "contribution": "A single suitable placement implies generic global rigidity.",
+      "credit": "Credited to Robert Connelly and Walter J. Whiteley in Section 2 of Dubin and Peled.",
+      "motivation": "A single suitable placement implies generic global rigidity.",
+      "statement": "For every placement in $\\mathbb R^d$ whose coordinates are algebraically independent over $\\mathbb Q$, its edge lengths determine all pairwise distances among placements in $\\mathbb R^d$.",
+      "title": "Global rigidity from a single infinitesimally rigid placement"
+    },
+    "zh": {
+      "contribution": "一个满足条件的实现足以推出泛型全局刚性。",
+      "credit": "Dubin 和 Peled 在第二节将此定理归于 Robert Connelly 和 Walter J. Whiteley。",
+      "motivation": "一个满足条件的实现足以推出泛型全局刚性。",
+      "statement": "对每个坐标在 $\\mathbb Q$ 上代数无关的 $\\mathbb R^d$ 实现，其边长在同维空间中均确定所有顶点对的距离。",
+      "title": "由单个无穷小刚性实现推出泛型全局刚性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FEC-GenericGlobalRigidityFromOnePlacement",
+  "review_scope": {
+    "boundary_cases": "The rank convention starts at the simplex order.",
+    "correspondence": {
+      "conclusion": "For every placement in $\\mathbb R^d$ whose coordinates are algebraically independent over $\\mathbb Q$, its edge lengths determine all pairwise distances among placements in $\\mathbb R^d$.",
+      "correspondence": "Both properties must hold at the same placement. No general position is required of that witness.",
+      "definitions": "Fix $d\\ge1$ and a simple graph on $n\\ge d+1$ vertices. At some placement in $\\mathbb R^d$ the rigidity matrix has rank $dn-\\binom{d+1}2$ and the edge lengths determine all pairwise distances among placements in $\\mathbb R^d$.",
+      "hypotheses": "Fix $d\\ge1$ and a simple graph on $n\\ge d+1$ vertices. At some placement in $\\mathbb R^d$ the rigidity matrix has rank $dn-\\binom{d+1}2$ and the edge lengths determine all pairwise distances among placements in $\\mathbb R^d$.",
+      "reviewer": "site-review-8oM4XD6l9JM_wXkeDymGVQ1XrcwHJ6PkTVroAdM7amI",
+      "scope": "p. 5, Theorem 2.3",
+      "source_statement": "Theorem 2.3 (Connelly and Whiteley [13]). If G has a realization in Rd that is both\ninfinitesimally rigid and globally rigid, then G is generically globally rigid in Rd."
+    },
+    "dependencies": "Finite cuts, affine independence, squared distances and the rigidity matrix.",
+    "domains": "Finite simple graphs and positive dimensional real coordinate spaces.",
+    "nonvacuity": "Complete graphs on sufficiently many vertices satisfy the graph assumptions.",
+    "preparer": "site-publication-2a9121e94e712dcf619acb2725e9ad23e2193c20",
+    "reviewer": "site-review-8oM4XD6l9JM_wXkeDymGVQ1XrcwHJ6PkTVroAdM7amI",
+    "source_sha256": "44327fbf4eecd04029a6eacabf1de554b226c5f98eb998a5f2566b141a7ae54a",
+    "target_digest": "defb238a47122782b6cf23f23d162ede1a7175677e11ee3b8db20a3636f1f218"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Connelly",
+      "Walter J. Whiteley"
+    ],
+    "locator": "p. 5, Theorem 2.3",
+    "path": "README.md",
+    "prior_credit": "Credited to Robert Connelly and Walter J. Whiteley in Section 2 of Dubin and Peled.",
+    "revision": "2a9121e94e712dcf619acb2725e9ad23e2193c20",
+    "sha256": "44327fbf4eecd04029a6eacabf1de554b226c5f98eb998a5f2566b141a7ae54a"
+  },
+  "source_digest": "44327fbf4eecd04029a6eacabf1de554b226c5f98eb998a5f2566b141a7ae54a",
+  "sources": {
+    "README.md": {
+      "sha256": "44327fbf4eecd04029a6eacabf1de554b226c5f98eb998a5f2566b141a7ae54a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef completesClique {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ v w, H.Adj v w ↔ G.Adj v w ∨ (v = x ∧ w = y) ∨ (v = y ∧ w = x)) ∧\n    ∃ S : Finset (Fin n), S.card = d + 2 ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ v ∈ S, ∀ w ∈ S, v ≠ w → H.Adj v w\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef inGeneralPosition {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  ∀ S : Finset (Fin n), S.card ≤ d + 1 → AffineIndependent ℝ (fun i : ↥S => p i.val)\n\ndef squaredLength {n d : ℕ} (p : Fin n → Fin d → ℝ) (u v : Fin n) :=\n  ∑ i, (p u i - p v i)^2\n\ndef determinedIn {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) (D : ℕ) :=\n  ∀ q : Fin n → Fin D → ℝ,\n    (∀ u v, G.Adj u v → squaredLength p u v = squaredLength q u v) →\n    ∀ u v, squaredLength p u v = squaredLength q u v\n\ndef genericallyGlobal {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ p : Fin n → Fin d → ℝ, genericPlacement p → determinedIn G p d\n\ndef highConnectivity {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ S A B : Finset (Fin n), S.card ≤ d → A.Nonempty → B.Nonempty →\n    Disjoint A B → A ∪ B = Finset.univ \\ S →\n    ∃ u ∈ A, ∃ v ∈ B, G.Adj u v\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+1 ≤ n → ∀ G : SimpleGraph (Fin n),\n    (∃ p : Fin n → Fin d → ℝ, rankRigid G p ∧ determinedIn G p d) →\n    genericallyGlobal G d",
+    "state": "preparing",
+    "target_digest": "defb238a47122782b6cf23f23d162ede1a7175677e11ee3b8db20a3636f1f218"
+  },
+  "target_id": "proposition"
+}
